@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Physics & English CBT</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    margin: 0;
+    padding: 15px;
+}
+
+.quiz {
+    max-width: 650px;
+    margin: 20px auto;
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+h1 {
+    text-align: center;
+    color: #123;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.subject {
+    text-align: center;
+    background: #123;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+#question {
+    font-size: 21px;
+    margin: 25px 0 15px;
+    font-weight: bold;
+}
+
+.option {
+    display: block;
+    border: 2px solid #ccc;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f1f5ff;
+}
+
+.option input {
+    margin-right: 10px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #1769ff;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d4fd1;
+}
+
+#result {
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.correct {
+    background: #c9f7d0;
+    color: #126322;
+}
+
+.wrong {
+    background: #ffd0d0;
+    color: #8a1010;
+}
+
+#progress {
+    color: #555;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="quiz">
+
+<h1>📚 CBT QUIZ</h1>
+
+<div class="top">
+
+<div>
+Score: <span id="score">0</span>
+</div>
+
+<div id="progress">
+Question 1 of 100
+</div>
+
+</div>
+
+<div class="subject" id="subject">
+Physics
+</div>
+
+<div id="question">
+Loading question...
+</div>
+
+
+<label class="option">
+
+<input type="radio" name="answer" value="A">
+
+<span id="A"></span>
+
+</label>
+
+
+<label class="option">
+
+<input type="radio" name="answer" value="B">
+
+<span id="B"></span>
+
+</label>
+
+
+<label class="option">
+
+<input type="radio" name="answer" value="C">
+
+<span id="C"></span>
+
+</label>
+
+
+<label class="option">
+
+<input type="radio" name="answer" value="D">
+
+<span id="D"></span>
+
+</label>
+
+
+<button onclick="checkAnswer()">
+
+Submit Answer
+
+</button>
+
+
+<div id="result"></div>
+
+
+<button onclick="nextQuestion()">
+
+Next Question ➡️
+
+</button>
+
+</div>
+
+
+<script>
+
+/* =========================
+   QUESTIONS
+========================= */
+
+const questions = [
+
+/* =========================
+   PHYSICS 1 - 50
+========================= */
+
+{
+subject:"Physics",
+question:"What is the SI unit of force?",
+options:["Joule","Newton","Watt","Pascal"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of mass?",
+options:["Gram","Kilogram","Newton","Pound"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of time?",
+options:["Minute","Hour","Second","Day"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"What is the formula for speed?",
+options:["Distance × Time","Distance ÷ Time","Time ÷ Distance","Distance + Time"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Which instrument measures temperature?",
+options:["Barometer","Ammeter","Thermometer","Voltmeter"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"Which quantity is a scalar?",
+options:["Velocity","Force","Speed","Displacement"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"Which quantity is a vector?",
+options:["Speed","Mass","Time","Velocity"],
+answer:"D"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of electric current?",
+options:["Volt","Ohm","Ampere","Watt"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"What force pulls objects toward Earth?",
+options:["Friction","Gravity","Magnetism","Tension"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the approximate acceleration due to gravity on Earth?",
+options:["1.8 m/s²","9.8 m/s²","98 m/s²","100 m/s²"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Which device measures electric current?",
+options:["Ammeter","Voltmeter","Thermometer","Barometer"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Which device measures potential difference?",
+options:["Ammeter","Voltmeter","Spring balance","Stopwatch"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the unit of electrical resistance?",
+options:["Volt","Ampere","Ohm","Coulomb"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"What form of energy does a moving object have?",
+options:["Potential","Kinetic","Chemical","Nuclear"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Energy stored because of position is called?",
+options:["Kinetic energy","Potential energy","Sound energy","Light energy"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the formula for work done?",
+options:["W = Fd","W = F/d","W = d/F","W = F+t"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of work?",
+options:["Watt","Joule","Newton","Pascal"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is power?",
+options:["Work done per unit time","Force per unit area","Mass per unit volume","Distance per unit time"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of power?",
+options:["Joule","Watt","Newton","Ohm"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is density?",
+options:["Mass × Volume","Mass ÷ Volume","Volume ÷ Mass","Mass + Volume"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of density?",
+options:["kg/m³","kg/m","N/m","g"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What force opposes motion between surfaces?",
+options:["Gravity","Friction","Upthrust","Magnetism"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Which simple machine is a seesaw?",
+options:["Pulley","Lever","Wheel","Screw"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the turning effect of a force called?",
+options:["Pressure","Moment","Power","Energy"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the SI unit of pressure?",
+options:["Newton","Pascal","Joule","Watt"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Pressure is force divided by what?",
+options:["Mass","Area","Volume","Time"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What happens to pressure when the same force acts on a smaller area?",
+options:["It decreases","It increases","It stays zero","It disappears"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Which material is a good conductor of electricity?",
+options:["Copper","Rubber","Wood","Plastic"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Which material is an electrical insulator?",
+options:["Copper","Aluminium","Rubber","Iron"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"Sound is produced by what?",
+options:["Vibration","Gravity","Light","Heat"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Can sound travel through a vacuum?",
+options:["Yes","No","Only at night","Only in water"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Sound travels fastest through which state?",
+options:["Solid","Liquid","Gas","Vacuum"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Which wave is used in radio communication?",
+options:["Radio wave","Sound wave","Water wave","Seismic wave"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Light travels fastest through?",
+options:["Glass","Water","Vacuum","Plastic"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"Which lens is thicker at the center?",
+options:["Convex","Concave","Flat","Cylindrical"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Which mirror is commonly used as a shaving mirror?",
+options:["Plane","Convex","Concave","Periscope"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"The angle of incidence equals the angle of what?",
+options:["Refraction","Reflection","Diffraction","Dispersion"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"A rainbow is mainly caused by dispersion of?",
+options:["Sound","Light","Heat","Electricity"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"Which color has the longest visible wavelength?",
+options:["Violet","Blue","Green","Red"],
+answer:"D"
+},
+
+{
+subject:"Physics",
+question:"Which color has the shortest visible wavelength?",
+options:["Red","Yellow","Green","Violet"],
+answer:"D"
+},
+
+{
+subject:"Physics",
+question:"What is frequency measured in?",
+options:["Hertz","Newton","Joule","Pascal"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What is the time for one complete vibration called?",
+options:["Frequency","Period","Amplitude","Wavelength"],
+answer:"B"
+},
+
+{
+subject:"Physics",
+question:"What is the distance between two successive crests called?",
+options:["Amplitude","Frequency","Wavelength","Period"],
+answer:"C"
+},
+
+{
+subject:"Physics",
+question:"What is the maximum displacement of a vibrating particle called?",
+options:["Amplitude","Period","Speed","Frequency"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What is the unit of wavelength?",
+options:["Meter","Hertz","Second","Newton"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What type of energy is stored in food?",
+options:["Chemical energy","Sound energy","Light energy","Kinetic energy"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"Which energy comes from the Sun?",
+options:["Solar energy","Sound energy","Elastic energy","Chemical energy"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What instrument measures atmospheric pressure?",
+options:["Barometer","Ammeter","Voltmeter","Thermometer"],
+answer:"A"
+},
+
+{
+subject:"Physics",
+question:"What instrument measures mass?",
+options:["Beam balance","Barometer","Ammeter","Thermometer"],
+answer:"A"
+},
+
+
+/* =========================
+   ENGLISH 51 - 100
+========================= */
+
+{
+subject:"English",
+question:"Choose the correct plural of 'child'.",
+options:["Childs","Children","Childes","Childrens"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct past tense of 'go'.",
+options:["Goed","Gone","Went","Going"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Which word is a noun?",
+options:["Quickly","Beautiful","Teacher","Run"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Which word is a verb?",
+options:["Jump","Happy","Chair","Blue"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Which word is an adjective?",
+options:["Slowly","Beautiful","Run","School"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Which word is an adverb?",
+options:["Quickly","Quick","Quiet","Queen"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Choose the correct spelling.",
+options:["Receive","Recieve","Receeve","Receve"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Choose the correct spelling.",
+options:["Beautiful","Beautifull","Beutiful","Beautifol"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'hot'?",
+options:["Warm","Cold","Heat","Boiling"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'early'?",
+options:["Fast","Late","Soon","Quick"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is a synonym of 'happy'?",
+options:["Sad","Angry","Joyful","Tired"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"What is a synonym of 'big'?",
+options:["Tiny","Large","Short","Thin"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct article: ___ apple.",
+options:["A","An","Thee","No"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct article: ___ book.",
+options:["An","A","Am","Are"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct sentence.",
+options:["He are happy.","He is happy.","He am happy.","He be happy."],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct sentence.",
+options:["They is here.","They am here.","They are here.","They be here."],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Which is a pronoun?",
+options:["John","He","House","Run"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Which is a preposition?",
+options:["Under","Happy","Quickly","Sing"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Which is a conjunction?",
+options:["And","Table","Run","Beautiful"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"What punctuation mark ends a question?",
+options:["Full stop","Comma","Question mark","Colon"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"What punctuation mark shows strong feeling?",
+options:["Question mark","Exclamation mark","Comma","Full stop"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'strong'?",
+options:["Powerful","Weak","Hard","Heavy"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'begin'?",
+options:["Start","Open","End","Enter"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"What is the plural of 'box'?",
+options:["Boxs","Boxes","Boxies","Boxen"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the plural of 'tooth'?",
+options:["Tooths","Teeth","Toothes","Toothies"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the plural of 'man'?",
+options:["Mans","Men","Mens","Manes"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct form: She ___ to school every day.",
+options:["go","goes","going","gone"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct form: They ___ football yesterday.",
+options:["play","plays","played","playing"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Choose the correct form: I ___ my homework now.",
+options:["do","did","am doing","does"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Choose the correct form: We ___ dinner last night.",
+options:["eat","eats","ate","eating"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Which word means a place where books are kept?",
+options:["Library","Bakery","Factory","Garage"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Which word means a person who teaches?",
+options:["Doctor","Teacher","Farmer","Driver"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Which word means the same as 'fast'?",
+options:["Slow","Rapid","Weak","Late"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Which word means the same as 'small'?",
+options:["Tiny","Huge","Wide","Long"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Choose the correct spelling.",
+options:["Necessary","Neccessary","Necesary","Nessessary"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Choose the correct spelling.",
+options:["Environment","Enviroment","Environmant","Envirement"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Which is a proper noun?",
+options:["city","boy","Lagos","school"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Which is a common noun?",
+options:["Nigeria","Monday","river","David"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Complete: The boys ___ playing.",
+options:["is","am","are","was"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Complete: She ___ a new book.",
+options:["have","has","having","had"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Complete: I ___ a student.",
+options:["is","are","am","be"],
+answer:"C"
+},
+
+{
+subject:"English",
+question:"Complete: He ___ football every Saturday.",
+options:["play","plays","playing","played"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'easy'?",
+options:["Simple","Hard","Soft","Light"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'clean'?",
+options:["Neat","Dirty","Pure","Fresh"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'rich'?",
+options:["Poor","Strong","Happy","Tall"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"What is the opposite of 'ancient'?",
+options:["Old","Modern","Past","Historic"],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct sentence.",
+options:["I has a pen.","I have a pen.","I having a pen.","I had have a pen."],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Choose the correct sentence.",
+options:["She don't like rice.","She doesn't like rice.","She doesn't likes rice.","She not like rice."],
+answer:"B"
+},
+
+{
+subject:"English",
+question:"Which word is a conjunction?",
+options:["Because","Beautiful","House","Quickly"],
+answer:"A"
+},
+
+{
+subject:"English",
+question:"Which word is an adjective?",
+options:["Tall","Run","Quickly","Sing"],
+answer:"A"
+}
+
+];
+
+
+/* =========================
+   CBT FUNCTIONS
+========================= */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let answered = false;
+
+
+/* SHOW QUESTION */
+
+function showQuestion() {
+
+    let q = questions[currentQuestion];
+
+    document.getElementById("subject").innerHTML =
+        q.subject;
+
+    document.getElementById("question").innerHTML =
+        (currentQuestion + 1) + ". " + q.question;
+
+    document.getElementById("A").innerHTML =
+        q.options[0];
+
+    document.getElementById("B").innerHTML =
+        q.options[1];
+
+    document.getElementById("C").innerHTML =
+        q.options[2];
+
+    document.getElementById("D").innerHTML =
+        q.options[3];
+
+    document.getElementById("progress").innerHTML =
+        "Question " +
+        (currentQuestion + 1) +
+        " of " +
+        questions.length;
+
+    document.getElementById("result").innerHTML = "";
+
+    document.getElementById("result").className = "";
+
+    let choices =
+        document.getElementsByName("answer");
+
+    for(let i = 0; i < choices.length; i++) {
+
+        choices[i].checked = false;
+
+    }
+
+    answered = false;
+}
+
+
+/* CHECK ANSWER */
+
+function checkAnswer() {
+
+    if(answered == true) {
+
+        return;
+
+    }
+
+    let choices =
+        document.getElementsByName("answer");
+
+    let selected = "";
+
+    for(let i = 0; i < choices.length; i++) {
+
+        if(choices[i].checked) {
+
+            selected =
+                choices[i].value;
+
+        }
+
+    }
+
+    if(selected == "") {
+
+        alert("Please choose an answer first!");
+
+        return;
+
+    }
+
+
+    let correctAnswer =
+        questions[currentQuestion].answer;
+
+    let result =
+        document.getElementById("result");
+
+
+    if(selected == correctAnswer) {
+
+        score++;
+
+        document.getElementById("score").innerHTML =
+            score;
+
+        result.innerHTML =
+            "✅ CORRECT! Well done!";
+
+        result.className =
+            "correct";
+
+    }
+
+    else {
+
+        let correctText =
+            questions[currentQuestion]
+            .options[
+                correctAnswer.charCodeAt(0) - 65
+            ];
+
+        result.innerHTML =
+            "❌ WRONG!<br>" +
+            "Your answer: " +
+            selected +
+            "<br>" +
+            "Correct answer: " +
+            correctAnswer +
+            ". " +
+            correctText;
+
+        result.className =
+            "wrong";
+
+    }
+
+    answered = true;
+}
+
+
+/* NEXT QUESTION */
+
+function nextQuestion() {
+
+    if(answered == false) {
+
+        alert(
+            "Submit your answer first!"
+        );
+
+        return;
+
+    }
+
+
+    currentQuestion++;
+
+
+    if(currentQuestion >= questions.length) {
+
+        let percentage =
+            Math.round(
+                (score / questions.length) * 100
+            );
+
+
+        document.querySelector(".quiz").innerHTML =
+
+            "<h1>🎉 CBT FINISHED!</h1>" +
+
+            "<h2 style='text-align:center'>" +
+
+            "Your Score: " +
+
+            score +
+
+            " / " +
+
+            questions.length +
+
+            "</h2>" +
+
+            "<h2 style='text-align:center'>" +
+
+            "Percentage: " +
+
+            percentage +
+
+            "%</h2>" +
+
+            "<button onclick='location.reload()'>" +
+
+            "🔄 Try Again" +
+
+            "</button>";
+
+        return;
+
+    }
+
+
+    showQuestion();
+
+}
+
+
+/* START */
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
